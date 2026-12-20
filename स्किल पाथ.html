@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>स्किल पाथ – कोडिंग सीखो, शुरू से प्रो तक</title>
+<meta name="claude:search" content="Skill Path (स्किल पाथ) is a Hindi coding-learning website. Pick a programming language such as Python, JavaScript, HTML/CSS, Java, C++, SQL or Rust and follow a four-stage roadmap from beginner to pro, ticking off topics and mini projects. Looks like a trail map with a progress bar. Similar to roadmap.sh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EEF4F7;--surface:#FFFFFF;--ink:#10283A;--muted:#52687A;--line:#C9D8E2;--path:#0B8F7F;--mark:#F0A12E;--onpath:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A24;--surface:#14293A;--ink:#E7F0F5;--muted:#9DB3C2;--line:#27435A;--path:#2CC7B3;--mark:#F4B550;--onpath:#06231F}}
+:root[data-theme="dark"]{--bg:#0C1A24;--surface:#14293A;--ink:#E7F0F5;--muted:#9DB3C2;--line:#27435A;--path:#2CC7B3;--mark:#F4B550;--onpath:#06231F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 Hind,"Noto Sans Devanagari",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 28px}
+.logo{font:800 24px/1 "Baloo 2",Hind,sans-serif;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+h1{font:800 clamp(34px,8vw,52px)/1.2 "Baloo 2",Hind,sans-serif;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 26px;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px Hind,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--path);border-color:var(--path);color:var(--onpath)}
+.chip:focus-visible,summary:focus-visible,input:focus-visible,.theme:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:8px}
+.head h2{font:800 28px/1.2 "Baloo 2",Hind,sans-serif;margin:0}
+.pct{font:800 28px/1 "Baloo 2",sans-serif;color:var(--path)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--path);transition:width .35s}
+.sub{color:var(--muted);font-size:15px;margin:0 0 28px}
+.trail{position:relative;margin:0;padding:0;list-style:none}
+.trail:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;border-left:3px dashed var(--path);opacity:.55}
+.stage{position:relative;padding-left:56px;margin-bottom:22px}
+.dot{position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:var(--path);color:var(--onpath);display:grid;place-items:center;font:800 18px "Baloo 2",sans-serif;border:4px solid var(--bg)}
+.stage.done .dot{background:var(--mark);color:#2B1A00}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font:800 22px/1.2 "Baloo 2",Hind,sans-serif;margin:0 0 2px}
+.card .goal{color:var(--muted);font-size:15px;margin:0 0 10px}
+.topic{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.topic input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--path);flex:none}
+.topic span{flex:1}
+.topic input:checked+span{color:var(--muted);text-decoration:line-through}
+.proj{margin-top:10px;padding:10px 12px;border-left:4px solid var(--mark);background:var(--bg);border-radius:0 8px 8px 0;font-size:15.5px}
+.theme{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer}
+.tips{margin-top:40px;padding:18px;border-radius:14px;background:var(--path);color:var(--onpath)}
+.tips h2{font:800 22px "Baloo 2",sans-serif;margin:0 0 6px}
+.tips p{margin:0 0 6px}
+button.reset{margin-top:14px;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="26" r="4" fill="#F0A12E"/><path d="M6 26C6 14 26 18 26 6" fill="none" stroke="#0B8F7F" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/><circle cx="26" cy="6" r="4" fill="#0B8F7F"/></svg>स्किल पाथ</div>
+  <button class="theme" id="theme" aria-label="थीम बदलें">◐</button>
+</header>
+<h1>कोडिंग सीखो,<br>शुरू से प्रो तक</h1>
+<p class="lead">अपनी भाषा चुनो। हर भाषा का रास्ता चार पड़ावों में बँटा है। टॉपिक पूरा करते जाओ, प्रोजेक्ट बनाओ, और अपना प्रोग्रेस देखो।</p>
+<div class="chips" id="chips" role="group" aria-label="प्रोग्रामिंग भाषा चुनें"></div>
+<section aria-live="polite">
+  <div class="head"><h2 id="lname"></h2><div class="pct" id="pct">0%</div></div>
+  <div class="bar"><i id="fill"></i></div>
+  <p class="sub" id="lsub"></p>
+  <ol class="trail" id="trail"></ol>
+</section>
+<div class="tips">
+  <h2>सीखने का सही तरीका</h2>
+  <p>रोज़ कम से कम 1 घंटा कोड लिखो, सिर्फ़ वीडियो देखकर मत रुको।</p>
+  <p>हर पड़ाव का प्रोजेक्ट ज़रूर बनाओ। प्रोजेक्ट से ही असली सीख मिलती है।</p>
+  <p>अटक जाओ तो एरर मैसेज ध्यान से पढ़ो, जवाब उसी में होता है।</p>
+  <button class="reset" id="reset">इस भाषा का प्रोग्रेस रीसेट करें</button>
+</div>
+</div>
+<script>
+var STAGES=["शुरुआती","बेसिक","एडवांस्ड","प्रो"];
+var GOALS=["कोडिंग की नींव मज़बूत करो","छोटे प्रोग्राम खुद बनाओ","असली ऐप्स की तरह सोचो","इंडस्ट्री लेवल पर पहुँचो"];
+var L=[
+{id:"html",n:"HTML & CSS",s:"वेबसाइट का ढाँचा और डिज़ाइन। सबसे आसान शुरुआत।",d:[
+ [["HTML टैग, हेडिंग, पैराग्राफ़, लिंक, इमेज"],["लिस्ट, टेबल, फ़ॉर्म और लेबल"],["CSS सिलेक्टर, रंग, फ़ॉन्ट"]],"अपना पर्सनल प्रोफ़ाइल पेज",
+ [["Box model, margin, padding, border"],["Flexbox और Grid लेआउट"],["Responsive डिज़ाइन और media query"]],"मोबाइल-फ्रेंडली साइनअप पेज",
+ [["CSS variables और animations"],["Semantic HTML और accessibility"],["SEO की बेसिक बातें"]],"पूरी लैंडिंग पेज वेबसाइट",
+ [["Performance: इमेज और फ़ॉन्ट ऑप्टिमाइज़ेशन"],["Tailwind जैसे CSS फ्रेमवर्क"],["Design systems और कंपोनेंट सोच"]],"क्लाइंट के लिए पोर्टफ़ोलियो साइट"]},
+{id:"js",n:"JavaScript",s:"वेबसाइट को ज़िंदा करने वाली भाषा। फ्रंटएंड और बैकएंड दोनों।",d:[
+ [["वेरिएबल: let, const और डेटा टाइप"],["कंडीशन if/else और लूप"],["फ़ंक्शन और ऐरे"]],"कैलकुलेटर",
+ [["Objects और ऐरे मेथड: map, filter"],["DOM और इवेंट्स"],["localStorage और JSON"]],"To-do ऐप",
+ [["async/await, fetch और APIs"],["ES6+: modules, destructuring"],["React की बेसिक बातें"]],"वेदर ऐप जो API से डेटा लाए",
+ [["Node.js और Express"],["डेटाबेस और ऑथेंटिकेशन"],["TypeScript, टेस्टिंग, डिप्लॉयमेंट"]],"फुल-स्टैक ऐप लॉगिन के साथ"]},
+{id:"py",n:"Python",s:"आसान सिंटैक्स। AI, डेटा, ऑटोमेशन और वेब सबके लिए।",d:[
+ [["print, वेरिएबल, इनपुट"],["if/else, for और while लूप"],["लिस्ट, ट्यूपल, डिक्शनरी"]],"नंबर गेसिंग गेम",
+ [["फ़ंक्शन और मॉड्यूल"],["फ़ाइल हैंडलिंग और एरर हैंडलिंग"],["OOP: क्लास और ऑब्जेक्ट"]],"कॉन्टैक्ट बुक",
+ [["pip, virtual environment, लाइब्रेरी"],["APIs और वेब स्क्रैपिंग"],["Flask या Django"]],"ऑटोमेशन स्क्रिप्ट और छोटी वेब ऐप",
+ [["NumPy, Pandas और डेटा एनालिसिस"],["मशीन लर्निंग की शुरुआत"],["टेस्टिंग, पैकेजिंग, डिप्लॉयमेंट"]],"ML मॉडल जो असली डेटा पर चले"]},
+{id:"java",n:"Java",s:"एंड्रॉइड और बड़े एंटरप्राइज़ सिस्टम की मज़बूत भाषा।",d:[
+ [["JVM, डेटा टाइप, ऑपरेटर"],["कंट्रोल फ्लो और लूप"],["ऐरे और मेथड"]],"बैंक अकाउंट सिमुलेशन",
+ [["क्लास, ऑब्जेक्ट, कंस्ट्रक्टर"],["इनहेरिटेंस और पॉलिमॉर्फ़िज़्म"],["इंटरफ़ेस और exceptions"]],"लाइब्रेरी मैनेजमेंट सिस्टम",
+ [["Collections और Generics"],["Streams और lambda"],["मल्टीथ्रेडिंग"]],"चैट ऐप कंसोल में",
+ [["Spring Boot और REST API"],["डेटाबेस: JDBC, Hibernate"],["Design patterns और Maven/Gradle"]],"प्रोडक्शन-लेवल बैकएंड सर्विस"]},
+{id:"cpp",n:"C++",s:"स्पीड की भाषा। गेम्स, सिस्टम और कॉम्पिटिटिव प्रोग्रामिंग।",d:[
+ [["सिंटैक्स, cin/cout, वेरिएबल"],["कंडीशन और लूप"],["फ़ंक्शन और ऐरे"]],"टिक-टैक-टो गेम",
+ [["पॉइंटर और रेफ़रेंस"],["क्लास और OOP"],["STL: vector, map, set"]],"स्टूडेंट रिकॉर्ड सिस्टम",
+ [["मेमोरी मैनेजमेंट, smart pointers"],["Templates और algorithms"],["Data structures: tree, graph"]],"पाथफ़ाइंडिंग विज़ुअलाइज़र",
+ [["Multithreading और performance tuning"],["CMake और बड़े प्रोजेक्ट"],["गेम इंजन या सिस्टम प्रोग्रामिंग"]],"अपना छोटा गेम इंजन"]},
+{id:"sql",n:"SQL & डेटाबेस",s:"डेटा स्टोर करना और निकालना। हर ऐप को इसकी ज़रूरत है।",d:[
+ [["टेबल, रो, कॉलम, primary key"],["SELECT, WHERE, ORDER BY"],["INSERT, UPDATE, DELETE"]],"स्टूडेंट डेटाबेस",
+ [["JOIN: inner, left"],["GROUP BY और aggregate functions"],["Subqueries"]],"ई-कॉमर्स ऑर्डर रिपोर्ट",
+ [["Normalization और डेटाबेस डिज़ाइन"],["Indexes और query performance"],["Transactions"]],"पूरी ऐप का स्कीमा डिज़ाइन",
+ [["Window functions और CTE"],["Stored procedures और triggers"],["PostgreSQL और बैकअप, स्केलिंग"]],"एनालिटिक्स डैशबोर्ड की क्वेरीज़"]},
+{id:"rust",n:"Rust",s:"तेज़ और सुरक्षित। आज की सबसे पसंदीदा सिस्टम लैंग्वेज में से एक।",d:[
+ [["cargo, वेरिएबल, डेटा टाइप"],["if, loop, match"],["फ़ंक्शन"]],"टेम्परेचर कन्वर्टर",
+ [["Ownership और borrowing"],["struct और enum"],["Vec, String, HashMap"]],"CLI टूल",
+ [["Traits और generics"],["Error handling: Result, Option"],["Lifetimes"]],"फ़ाइल सर्च टूल (grep जैसा)",
+ [["async और Tokio"],["Web: Axum या Actix"],["unsafe, FFI और performance"]],"तेज़ वेब सर्वर"]}
+];
+var cur=L[0].id,done={};
+function ls(){try{return window.localStorage}catch(e){return null}}
+function load(){try{var s=ls();var v=s&&s.getItem("sp-done");if(v)done=JSON.parse(v)||{};var c=s&&s.getItem("sp-lang");if(c&&L.some(function(x){return x.id===c}))cur=c}catch(e){}}
+function save(){try{var s=ls();if(s){s.setItem("sp-done",JSON.stringify(done));s.setItem("sp-lang",cur)}}catch(e){}}
+function lang(){return L.filter(function(x){return x.id===cur})[0]}
+function render(){
+  var l=lang(),total=0,got=0;
+  document.getElementById("lname").textContent=l.n;
+  document.getElementById("lsub").textContent=l.s;
+  var chips=document.getElementById("chips");chips.innerHTML="";
+  L.forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x.n;b.setAttribute("aria-pressed",x.id===cur);b.onclick=function(){cur=x.id;save();render()};chips.appendChild(b)});
+  var tr=document.getElementById("trail");tr.innerHTML="";
+  for(var i=0;i<4;i++){
+    var topics=l.d[i*2],proj=l.d[i*2+1],all=true;
+    topics.forEach(function(){});
+    var li=document.createElement("li");li.className="stage";
+    var h='<div class="dot">'+(i+1)+'</div><div class="card"><h3>'+STAGES[i]+'</h3><p class="goal">'+GOALS[i]+'</p>';
+    var items=topics.map(function(t){return t[0]}).concat(["प्रोजेक्ट: "+proj]);
+    items.forEach(function(t,j){
+      var k=l.id+":"+i+":"+j,on=!!done[k];total++;if(on)got++;if(!on)all=false;
+      var isP=j===items.length-1;
+      h+='<label class="topic"><input type="checkbox" data-k="'+k+'"'+(on?" checked":"")+'><span>'+(isP?"<b>"+t+"</b>":t)+'</span></label>';
+    });
+    h+='</div>';li.innerHTML=h;if(all)li.className+=" done";tr.appendChild(li);
+  }
+  tr.querySelectorAll("input").forEach(function(c){c.onchange=function(){if(c.checked)done[c.dataset.k]=1;else delete done[c.dataset.k];save();render()}});
+  var p=Math.round(got/total*100);
+  document.getElementById("pct").textContent=p+"%";
+  document.getElementById("fill").style.width=p+"%";
+}
+document.getElementById("reset").onclick=function(){Object.keys(done).forEach(function(k){if(k.indexOf(cur+":")===0)delete done[k]});save();render()};
+document.getElementById("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme");var dark=d?d==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",dark?"light":"dark")};
+load();render();
+</script>
+</body>
+</html>
